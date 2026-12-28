@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    min-height: 100vh;
+    overflow-x: clip;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(255, 198, 178, 0.55) 0%, transparent 40%),
+      radial-gradient(circle at 88% 12%, rgba(182, 232, 224, 0.55) 0%, transparent 42%),
+      radial-gradient(circle at 22% 80%, rgba(167, 228, 212, 0.45) 0%, transparent 45%),
+      radial-gradient(circle at 82% 82%, rgba(255, 223, 186, 0.5) 0%, transparent 45%),
+      #f8fafc;
+    background-attachment: fixed;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .dark body {
+    color: #f1f5f9;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(20, 184, 166, 0.18) 0%, transparent 42%),
+      radial-gradient(circle at 88% 12%, rgba(251, 146, 60, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 25% 85%, rgba(15, 118, 110, 0.2) 0%, transparent 45%),
+      #090f1a;
+    background-attachment: fixed;
+  }
+}
+
+.glass-shell {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+}
+
+.dark .glass-shell {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
